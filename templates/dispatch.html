@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Crear Despacho</h2>
+  <p class="section-copy">Registra una orden de despacho y deja que el mediator coordine inventario, flota y seguro.</p>
+  <form method="post" class="stack">
+    <label for="dispatch_id">ID del Despacho</label>
+    <input id="dispatch_id" name="dispatch_id" value="{{ form_data.dispatch_id }}" placeholder="DSP-001">
+
+    <label for="shipment_id">ID del Envio</label>
+    <input id="shipment_id" name="shipment_id" value="{{ form_data.shipment_id }}" placeholder="SHIP-001">
+
+    <label for="warehouse_id">ID de la Bodega</label>
+    <input id="warehouse_id" name="warehouse_id" value="{{ form_data.warehouse_id }}" placeholder="WH-BOG">
+
+    <label for="item_sku">SKU del Item</label>
+    <input id="item_sku" name="item_sku" value="{{ form_data.item_sku }}" placeholder="SKU-1">
+
+    <label for="item_quantity">Cantidad</label>
+    <input id="item_quantity" name="item_quantity" type="number" min="1" value="{{ form_data.item_quantity }}">
+
+    <button type="submit">Enviar Despacho</button>
+  </form>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  {% if result %}
+  <div class="alert {{ 'alert-success' if result.status == 'CONFIRMADO' else 'alert-error' }}">
+    <strong>{{ result.status }}</strong>
+    <p>{{ result.message }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

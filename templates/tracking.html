@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Consultar Envio</h2>
+  <p class="section-copy">Consulta el modelo interno unificado sin exponer el payload legacy REST.</p>
+  <form method="get" class="stack">
+    <label for="shipment_id">ID del Envio</label>
+    <div class="form-row">
+      <input id="shipment_id" name="shipment_id" value="{{ shipment_id }}" placeholder="SHIP-001">
+      <button type="submit">Consultar</button>
+    </div>
+  </form>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  {% if shipment %}
+  <div class="result-card">
+    <div class="result-grid">
+      <div><span>ID</span><strong>{{ shipment.shipment_id }}</strong></div>
+      <div><span>Estado</span><strong>{{ shipment.status }}</strong></div>
+      <div><span>Origen</span><strong>{{ shipment.origin }}</strong></div>
+      <div><span>Destino</span><strong>{{ shipment.destination }}</strong></div>
+      <div><span>ETA</span><strong>{{ shipment.eta }}</strong></div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

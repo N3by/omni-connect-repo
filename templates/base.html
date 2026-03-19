@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Omni Logistic Connect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="hero-panel">
+        <p class="eyebrow">MVP Logistico Unificado</p>
+        <h1>Omni Logistic Connect</h1>
+        <p class="hero-copy">
+          Interfaz de demostracion para seguimiento unificado de envios y orquestacion
+          de despachos con los patrones broker, mediator y bridge REST.
+        </p>
+        <nav class="nav-links">
+          <a href="{{ url_for('tracking_page') }}">Seguimiento</a>
+          <a href="{{ url_for('dispatch_page') }}">Despacho</a>
+        </nav>
+      </aside>
+      <main class="content-panel">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>
